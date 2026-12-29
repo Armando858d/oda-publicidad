@@ -222,3 +222,12 @@ p{color:#48435c}
 .project>div{border:4px solid white;box-shadow:0 5px 15px #2311461c}
 .project>div:before{content:'● ● ●';display:block;background:white;color:#887cc9;text-align:left;font-size:10px;padding:5px 10px}
 .project b{top:23px}
+.tech a:nth-child(3){background:#e7ff88}
+.tech a:nth-child(4){background:#ffebd5}
+.tech a:nth-child(5){background:#d4f3ff}
+.worklinks{margin-top:36px;padding:clamp(20px,4vw,50px);background:#19152f;color:white;border-radius:20px}
+.worklinks h3{margin-bottom:22px}
+.worklinks a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:20px 0;border-top:1px solid #49435e}
+.worklinks span{font-size:14px;color:#e2ff55;white-space:nowrap}
+.worklinks a:hover{text-decoration:underline}
+@media(max-width:620px){.worklinks a{align-items:start;flex-direction:column}}
