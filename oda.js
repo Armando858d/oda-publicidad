@@ -82,11 +82,11 @@ function filter(index){
  list.slice(0,all&&!expanded?12:30).forEach(({src,alt,name,n},i)=>{
   button(gallery,'<img loading="lazy" src="'+src+'" alt="'+alt+'">'+name+'<span>'+(all&&!expanded?('Foto '+(n+1)+' de 5 ↗'):(n+1)+' / 5 ↗')+'</span>',()=>all&&!expanded?show(false,n,collection(list[i].index)):show(false,i,list))
  })
- ;[...$('.filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index+1))
+ ;[...$('#muestras .filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index+1))
  $('.more').hidden=!all
  $('.more').textContent=expanded?'Ver menos ↑':'Ver las 30 imágenes ↓'
 }
-;['Todos',...campaigns.map(c=>c[2])].forEach((name,i)=>button($('.filters'),name,()=>{expanded=false;filter(i-1)}))
+;['Todos',...campaigns.map(c=>c[2])].forEach((name,i)=>button($('#muestras .filters'),name,()=>{expanded=false;filter(i-1)}))
 $('.more').onclick=()=>{expanded=!expanded;filter(-1);if(!expanded)$('#muestras').scrollIntoView()}
 filter(-1)
 const menu=$('nav'),toggle=$('.toggle')
@@ -114,3 +114,4 @@ $('#full').onclick=async()=>{
  }catch{video.controls=true}
 }
 document.onfullscreenchange=()=>video.controls=document.fullscreenElement===video
+

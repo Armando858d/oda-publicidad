@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#faf9f4">
 <meta property="og:image" content="https://armando858d.github.io/oda-publicidad/asfalto.jpg">
 <link rel="preload" href="bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
-<script defer src="oda.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="oda.js?v=6"></script><script defer src="web.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -18,7 +18,7 @@
 <symbol id="star" viewBox="0 0 32 32"><path stroke="currentColor" stroke-width="5" d="M16 0v32M0 16h32M5 5l22 22M5 27 27 5"/></symbol>
 </defs></svg>
 <header class="wrap"><a class="logo" href="#"><b>ODA</b> publicidad</a>
-<nav id="menu"><a href="#videos">Videos</a><a href="#muestras">Galería</a><a href="#perfil">Sobre mí</a><a href="#plan">Plan mensual</a><a href="#junta">Asesoría</a></nav>
+<nav id="menu"><a href="#videos">Videos</a><a href="#muestras">Galería</a><a href="#web">Páginas web</a><a href="#perfil">Sobre mí</a><a href="#plan">Plan mensual</a><a href="#junta">Asesoría</a></nav>
 <a class="btn dark" href="https://wa.me/524492795557?text=Hola%20ODA%2C%20quiero%20informes%20para%20mi%20negocio.">Hablemos <svg><use href="#arrow"/></svg></a>
 <button class="toggle" aria-label="Menú" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>
@@ -48,6 +48,18 @@
 <div class="filters" aria-label="Filtrar por giro"></div>
 <div class="gallery"></div><button class="more">Ver las 30 imágenes ↓</button>
 </section>
+<section id="web" class="wrap block">
+<small><svg><use href="#star"/></svg>Desarrollo web</small>
+<h2>Páginas web <em>para tu negocio.</em></h2>
+<p>Elige un giro y explora cómo se vería tu página en celular o computadora. Cada sitio se cotiza por separado del plan mensual.</p>
+<div class="filters" id="giro" aria-label="Ejemplos de páginas web"></div>
+<div class="browser">
+<div class="bar"><i></i><i></i><i></i><span>Vista previa interactiva</span></div>
+<div id="demo" aria-live="polite"></div>
+</div>
+<div class="quote"><div><strong>¿Quieres una página así?</strong><p>Cuéntame qué necesitas y te preparo una cotización. <b>Facturamos.</b></p></div>
+<a class="btn" id="cotizar" href="https://wa.me/524492795557?text=Quiero%20cotizar%20una%20p%C3%A1gina%20web">Cotizar por WhatsApp <svg><use href="#arrow"/></svg></a></div>
+</section>
 <section class="wrap" id="perfil">
 <div><small><svg><use href="#star"/></svg>Sobre mí</small>
 <h2>Detrás de <em>ODA</em></h2>
@@ -58,7 +70,7 @@
 <article><h3>Asesoría en redes</h3><p>En videollamada te explico cómo publicar, leer tus estadísticas y elegir qué contenido preparar para tus clientes.</p></article>
 </div></section><section class="wrap block plan" id="plan"><div>
 <small><svg><use href="#star"/></svg>Plan mensual</small>
-<h2>$900 <span>MXN al mes</span></h2>
+<h2>$900 <span>MXN al mes</span></h2><div class="invoice">✓ Facturamos</div>
 <p>Antes de empezar, acordamos la cantidad de imágenes y videos y las fechas de entrega.</p>
 <a class="btn" href="https://wa.me/524492795557?text=Hola%20ODA%2C%20quiero%20acordar%20los%20detalles%20del%20plan%20mensual%20para%20mi%20negocio.">Contratar por WhatsApp <svg><use href="#arrow"/></svg></a>
 </div><div class="services">
@@ -69,7 +81,7 @@
 <section id="junta" class="wrap"><small>Juntas en línea</small><h2>¿Qué quieres <em>promocionar?</em></h2><p>Cuéntame a qué te dedicas y cuándo puedes platicar. Acordamos una videollamada por WhatsApp.</p>
 <a class="btn dark" href="https://wa.me/524492795557?text=Hola%20ODA%2C%20quiero%20agendar%20una%20videollamada.%20Mi%20negocio%20es...%20y%20puedo%20a%20las...">Pedir videollamada <svg><use href="#arrow"/></svg></a></section>
 </main>
-<footer class="wrap"><a class="logo" href="#"><b>ODA</b> publicidad</a><a href="https://wa.me/524492795557">WhatsApp · 449 279 5557 ↗</a></footer>
+<footer class="wrap"><a class="logo" href="#"><b>ODA</b> publicidad</a><a href="#web">Cotizar página web ↗</a><a href="https://wa.me/524492795557">WhatsApp · 449 279 5557 ↗</a></footer>
 <dialog aria-label="Campaña de muestra"><div class="toolbar"><b aria-live="polite"></b><button aria-label="Cerrar" class="close">×</button></div>
 <div class="stage"><video playsinline></video><img alt=""></div>
 <div class="player">
@@ -81,4 +93,5 @@
 </div>
 <div class="toolbar"><button aria-label="Anterior" class="prev">←</button><button class="switch"></button><button aria-label="Siguiente" class="next">→</button></div></dialog>
 </body></html>
+
 
