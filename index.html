@@ -48,25 +48,78 @@ h3{font-size:26px;letter-spacing:-1px;margin:22px 0 12px}
 footer{border-top:1px solid #191e342a;flex-wrap:wrap}
 @media(max-width:950px){
 nav{display:none}main{grid-template-columns:1fr;gap:36px;max-width:640px}h1{font-size:clamp(46px,11.8vw,84px)}.grid{display:block;margin:30px 0}section{padding:52px 0}aside{font-size:3.35vw;padding:20px 0}header{gap:8px}.logo{font-size:9px;gap:8px}.logo b{font-size:40px;letter-spacing:-4px}header .btn{font-size:13px;padding:10px 14px;gap:6px}.actions{gap:16px}#junta{padding:36px 7%}small{font-size:10px}img{border-radius:20px}}
+
+html{--paper:#101010;--ink:#f7f6ed;--blue:#c2fa18}
+header,footer{border-color:#444}
+.logo b{font-weight:1000;font-style:italic}
+.btn,header .btn,#junta .btn,aside{background:var(--blue);color:#101010}
+aside span,small:before{color:inherit}
+p{color:#ccc}
+main{grid-template-columns:1.13fr 1fr}
+h1,h2{font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.055em;line-height:.95}
+h1{font-size:clamp(56px,6.55vw,96px)}
+h1 em{display:inline-block;transform:skew(-9deg)}
+main figure{width:90%;margin:auto;transform:rotate(3deg);box-shadow:10px 10px var(--blue)}
+img{border-radius:0}
+figcaption{background:var(--blue);color:black;border-radius:0;left:-5%;bottom:4%;transform:rotate(-7deg);text-transform:uppercase}
+#plan{border-top:1px solid #444}
+#junta{background:#202020;border-radius:0}
+.gallery,.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left}
+.gallery img{aspect-ratio:4/5;object-fit:cover;margin-bottom:12px}
+.gallery button:hover,.gallery button:focus-visible{color:var(--blue);transform:translateY(-4px)}
+.clips{grid-template-columns:1fr 1fr 1fr;align-items:center;margin-top:64px}
+video{width:100%;aspect-ratio:9/16;display:block;background:#161616}
+.clips h3{font-size:clamp(32px,4vw,70px);letter-spacing:-.06em}
+dialog{border:0;padding:0;background:black}
+dialog::backdrop{background:#000d}
+dialog img{width:auto;max-width:90vw;max-height:85vh}
+dialog button{position:absolute;top:8px;right:8px;background:black;color:white;padding:10px 16px}
+@media(max-width:950px){main{grid-template-columns:1fr}h1{font-size:min(12vw,87px)}.gallery,.clips{grid-template-columns:1fr 1fr;gap:18px 10px;font-size:14px}.clips div{grid-column:1/-1}main figure{margin:16px auto 24px}header .btn{gap:5px}}
+@media(max-width:540px){.clips{grid-template-columns:1fr}video{max-height:72vh}}
 </style>
 <header><a class="logo" href="#"><b>oda</b> Publicidad</a>
-<nav><a href="#plan">Plan mensual</a><a href="#junta">Videollamada</a></nav>
+<nav><a href="#muestras">Galería</a><a href="#plan">Plan mensual</a><a href="#junta">Videollamada</a></nav>
 <a class="btn" href="https://wa.me/524492795557?text=Hola%20Oda%2C%20quiero%20informes%20para%20mi%20negocio.">Hablemos</a></header>
 <main>
 <div><small>Publicidad para redes sociales</small>
-<h1>Tu negocio<br>merece <em>ser<br>visto.</em></h1>
-<p>Creo imágenes y videos para tus redes y te ayudo a decidir qué publicar. Todo por <strong>$900 MXN al mes.</strong></p>
-<div class="actions"><a class="btn" href="https://wa.me/524492795557?text=Hola%20Oda%2C%20me%20interesa%20contratar%20el%20plan%20de%20%24900%20MXN%20al%20mes.%20Mi%20negocio%20es...">Quiero el plan</a><a href="#plan">Ver qué incluye ↓</a></div></div>
-<figure><img src="brio.png" width="1254" height="1254" alt="Anuncio de Brío con una lata de refresco y gajos de naranja sobre fondo azul"><figcaption>Campaña de muestra · Brío</figcaption></figure>
+<h1>Tu marca<br>con <em>estilo<br>propio.</em></h1>
+<p>Creo imágenes y videos para tu negocio y te enseño a mejorar tus redes sociales por <strong>$900 MXN al mes.</strong></p>
+<div class="actions"><a class="btn" href="https://wa.me/524492795557?text=Hola%20Oda%2C%20me%20interesa%20contratar%20el%20plan%20de%20%24900%20MXN%20al%20mes.%20Mi%20negocio%20es...">Quiero el plan</a><a href="#muestras">Ver ejemplos ↓</a></div></div>
+<figure><img src="asfalto.jpg" width="1122" height="1402" alt="Campaña Asfalto de ropa urbana con un skater en la ciudad"><figcaption>✳ Asfalto / Moda urbana</figcaption></figure>
 </main>
 <aside>Imágenes <span>✳</span> Videos cortos <span>✳</span> Asesoría <span>✳</span> Juntas en línea</aside>
+
+<section id="muestras"><small>Campañas de muestra</small><h2>Así podría verse <em>tu marca.</em></h2>
+<p>Elige una imagen para ampliarla o <a href="#videos">ve los videos ↓</a></p>
+<div class="gallery">
+<button><img src="fuego.jpg" alt="Hamburguesa Doble Fuego sobre fondo rojo">Doble Fuego ↗</button>
+<button><img src="corte.jpg" alt="Corte Fino, anuncio de barbería en blanco y negro con detalles lima">Corte Fino ↗</button>
+<button><img src="brio.png" loading="lazy" alt="Brío, refresco de naranja sobre fondo azul">Brío ↗</button>
+<button><img src="asfalto.jpg" alt="Asfalto, lanzamiento de ropa urbana">Asfalto ↗</button>
+</div>
+<div id="videos" class="clips"><div><small>Videos de muestra</small><h3>De la foto al <em>reel.</em></h3><p>Dos anuncios verticales de 7 segundos para presentar una colección o despertar el antojo. Dale play.</p></div>
+<video controls playsinline preload="metadata" src="asfalto.mp4#t=0.6" aria-label="Asfalto, lanzamiento de colección"></video>
+<video controls playsinline preload="metadata" src="fuego.mp4#t=0.6" aria-label="Doble Fuego, promoción de hamburguesa"></video></div></section>
+<dialog aria-label="Cartel ampliado"><button>Cerrar ×</button><img alt=""></dialog>
+<script>
+const modal=document.querySelector('dialog')
+document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>{
+ const img=modal.querySelector('img')
+ img.src=b.firstElementChild.src
+ img.alt=b.firstElementChild.alt
+ modal.showModal()
+})
+modal.onclick=()=>modal.close()
+document.querySelectorAll('video').forEach(v=>v.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()}))
+</script>
 <section id="plan"><small>El plan mensual</small><h2>¿Qué incluye por <em>$900 MXN?</em></h2>
 <div class="grid">
 <article><b>01</b><h3>Imágenes para tus redes</h3><p>Diseño publicaciones e historias con los colores de tu marca para presentar tus productos, anunciar ofertas o compartir novedades.</p></article>
 <article><b>02</b><h3>Videos cortos</h3><p>Convierto tus fotos y clips en videos verticales para Reels o TikTok. Podemos mostrar cómo se usa tu producto o cómo trabajas.</p></article>
-<article><b>03</b><h3>Asesoría en línea</h3><p>En videollamada revisamos tus ideas, elegimos qué promocionar y definimos juntos el mensaje de tus publicaciones.</p></article>
+<article><b>03</b><h3>Aprende a usar tus redes</h3><p>En videollamada te enseño cómo funcionan Instagram, Facebook y TikTok, cuándo usar historias o reels y cómo mejorar tu perfil para que te contacten.</p></article>
 </div>
-<p>Antes de contratar, acordamos cuántas imágenes y videos recibirás y las fechas de entrega.</p></section>
+<h3>¿Cómo sé qué funciona?</h3><p>Revisamos tus estadísticas juntos. Te enseño a identificar qué publicaciones llegan a más personas y cuáles generan mensajes. Con eso decidimos qué repetir y qué cambiar el próximo mes.</p><br><p>Antes de contratar, acordamos cuántas imágenes y videos recibirás y las fechas de entrega.</p></section>
 <section id="junta"><small>Juntas en línea</small><h2>Cuéntame qué vendes.</h2><p>Escríbeme por WhatsApp con el nombre de tu negocio y el horario que te conviene. Acordamos una videollamada para hablar de tus redes.</p>
 <a class="btn" href="https://wa.me/524492795557?text=Hola%20Oda%2C%20quiero%20agendar%20una%20videollamada.%20Mi%20negocio%20es...%20y%20puedo%20a%20las...">Pedir videollamada</a></section>
 <footer><a class="logo" href="#"><b>oda</b> Publicidad</a><a href="https://wa.me/524492795557">WhatsApp · 449 279 5557 ↗</a></footer>
