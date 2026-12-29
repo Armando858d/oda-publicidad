@@ -74,20 +74,46 @@ controls.forEach((b,i)=>b.onclick=()=>clips.scrollBy({left:(i?1:-1)*(clips.child
 clips.onscroll=arrows
 new ResizeObserver(arrows).observe(clips)
 document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>show(false,0,collection(campaigns.findIndex(c=>c[0]===b.dataset.show))))
-let expanded=false
+let expanded=false,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches
+const motion=document.createElement('button')
+motion.className='motion'
+gallery.before(motion)
+function syncMotion(){motion.textContent=auto?'Ⅱ Pausar carruseles':'▶ Activar carruseles';motion.hidden=expanded}
+motion.onclick=()=>{auto=!auto;syncMotion()}
 function filter(index){
- const all=index<0
- const list=all?pictures.slice().sort((a,b)=>a.n-b.n):collection(index)
  gallery.replaceChildren()
- list.slice(0,all&&!expanded?12:30).forEach(({src,alt,name,n},i)=>{
-  button(gallery,'<img loading="lazy" src="'+src+'" alt="'+alt+'">'+name+'<span>'+(all&&!expanded?('Foto '+(n+1)+' de 5 ↗'):(n+1)+' / 5 ↗')+'</span>',()=>all&&!expanded?show(false,n,collection(list[i].index)):show(false,i,list))
+ syncMotion()
+ gallery.classList.toggle('single',index>=0)
+ if(expanded){
+  pictures.forEach(({src,alt,name,n},i)=>button(gallery,'<img loading="lazy" src="'+src+'" alt="'+alt+'">'+name+'<span>'+(n+1)+' / 5 ↗</span>',()=>show(false,i,pictures)))
+ }else campaigns.forEach(([id,name],i)=>{
+  if(index>=0&&index!==i)return
+  const group=collection(i),card=document.createElement('div')
+  card.className='album'
+  card.innerHTML='<div class="slides" aria-label="'+name+'"></div><div class="albumBar"><b>'+name+'</b><output></output></div>'
+  gallery.append(card)
+  const track=card.firstChild,bar=card.lastChild
+  group.forEach(({src,alt},j)=>button(track,'<img draggable="false" loading="lazy" src="'+src+'" alt="'+alt+'">',()=>show(false,j,group)))
+  const current=()=>Math.round(track.scrollLeft/track.clientWidth)||0
+  const go=d=>track.scrollTo({left:((current()+d+5)%5)*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  for(const d of [-1,1])button(bar,d<0?'←':'→',()=>go(d)).setAttribute('aria-label',name+(d<0?' anterior':' siguiente'))
+  track.onscroll=()=>bar.querySelector('output').textContent=(current()+1)+' / 5'
+  track.onscroll()
+  let next=Date.now()+3700+i*420
+  card.onpointerdown=()=>next=Date.now()+9000
+  card.advance=()=>{
+   const r=track.getBoundingClientRect()
+   if(Date.now()<next||r.bottom<80||r.top>innerHeight-80||card.matches(':focus-within')||card.matches(':active'))return
+   go(1);next=Date.now()+5000
+  }
  })
- ;[...$('#muestras .filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index+1))
- $('.more').hidden=!all
- $('.more').textContent=expanded?'Ver menos ↑':'Ver las 30 imágenes ↓'
+ document.querySelectorAll('#muestras .filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index+1))
+ $('.more').hidden=index>=0
+ $('.more').textContent=expanded?'Volver a los carruseles ↑':'Ver las 30 imágenes ↓'
 }
+setInterval(()=>{if(auto&&!document.hidden&&!modal.open)gallery.querySelectorAll('.album').forEach(c=>c.advance())},350)
 ;['Todos',...campaigns.map(c=>c[2])].forEach((name,i)=>button($('#muestras .filters'),name,()=>{expanded=false;filter(i-1)}))
-$('.more').onclick=()=>{expanded=!expanded;filter(-1);if(!expanded)$('#muestras').scrollIntoView()}
+$('.more').onclick=()=>{expanded=!expanded;filter(-1);$('#muestras').scrollIntoView()}
 filter(-1)
 const menu=$('nav'),toggle=$('.toggle')
 toggle.onclick=()=>toggle.setAttribute('aria-expanded',menu.classList.toggle('open'))
@@ -98,7 +124,7 @@ video.onplay=()=>{pause.textContent='Ⅱ';pause.setAttribute('aria-label','Pausa
 video.onpause=()=>{pause.textContent=video.ended?'↻':'▶';pause.setAttribute('aria-label','Reproducir')}
 video.ontimeupdate=video.onloadstart=()=>{
  seek.value=video.currentTime
- $('output').textContent='0:'+String(Math.floor(video.currentTime)).padStart(2,'0')
+ $('.player output').textContent='0:'+String(Math.floor(video.currentTime)).padStart(2,'0')
 }
 seek.oninput=()=>video.currentTime=Number(seek.value)
 sound.onclick=()=>{
@@ -114,4 +140,6 @@ $('#full').onclick=async()=>{
  }catch{video.controls=true}
 }
 document.onfullscreenchange=()=>video.controls=document.fullscreenElement===video
+
+
 

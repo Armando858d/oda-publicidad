@@ -20,7 +20,7 @@ const pic=(k,n)=>(k==='foto'?['marea-3','brio-1','asfalto-2'][n]:k+'-'+n)+'.jpg'
 const wa=t=>'https://wa.me/524492795557?text='+encodeURIComponent('Hola ODA, '+t)
 const rail=document.querySelector('#sites')
 if(rail){
- rail.innerHTML=sites.map(([type,name,key,,headline,,,,imgs])=>'<a class="project '+key+'" href="ejemplo.html?negocio='+key+'"><div><img loading="lazy" src="'+pic(key,imgs[0])+'" alt=""><b>'+name+'</b></div><strong>'+type+' ↗</strong><span>Explorar sitio</span></a>').join('')
+ rail.innerHTML=sites.map(([type,name,key,,headline,,,,imgs])=>'<a class="project '+key+'" href="ejemplo.html?negocio='+key+'"><div><img loading="lazy" src="'+pic(key,imgs[0])+'" alt=""><b>'+name+'</b></div><strong>'+type+' ↗</strong><span>Abrir vista previa</span></a>').join('')
  document.querySelectorAll('#web .controls button').forEach((b,i)=>b.onclick=()=>rail.scrollBy({left:(i?1:-1)*(rail.firstChild.offsetWidth+18),behavior:'smooth'}))
  const update=()=>{const buttons=document.querySelectorAll('#web .controls button');buttons[0].disabled=rail.scrollLeft<2;buttons[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2}
  rail.onscroll=update
@@ -33,7 +33,7 @@ const booked=[2,3,6].includes(idx)
 document.body.className=key
 document.title=name+' · Ejemplo de ODA'
 const select=s=>document.querySelector(s)
-const imageFor=i=>pic(key,images[i])
+const imageFor=i=>idx===0&&i>=4?['fuego-0.jpg','brio-1.jpg','brio-2.jpg'][i-4]:pic(key,images[i])
 const money=n=>'$'+n.toLocaleString('es-MX')
 const basket=[]
 select('#brand').textContent=name
@@ -47,6 +47,28 @@ select('#quote').href=wa('me gustó el sitio de '+name+'. Quiero cotizar una pá
 select('#about').textContent=['Preparamos cada hamburguesa al momento. Puedes combinarla con papas y una bebida para recoger en mostrador.','Nuestra colección Luz de Mar combina texturas ligeras con aromas tropicales. Elige tu producto y revisa el pedido antes de confirmar.','Salimos de Guadalajara hacia la costa del Pacífico. Selecciona tu destino y horario para planear el viaje.','Trabajamos con cita para dedicarle tiempo a cada corte. Elige un servicio y revisa los horarios disponibles.','Nuestra primera colección nació en las pistas de skate de la ciudad. Elige la talla de cada prenda antes de agregarla a tu bolsa.','En nuestra barra preparamos bebidas al momento. Puedes pedirlas para llevar o elegir la versión en lata.','Trabajamos con luz natural en locaciones urbanas y en estudio. Cada sesión incluye selección y retoque de fotografías.'][idx]
 select('#side').src=imageFor(2)
 select('#cards').innerHTML=items.map((item,i)=>'<button><img src="'+imageFor(i+1)+'" alt=""><b>'+item+'</b><span>'+money(values[idx][i])+' MXN · Ver detalles ↗</span></button>').join('')
+if(idx===0){
+ items.push('Doble cheddar','Naranja mineral','Brío en lata')
+ values[0].push(155,65,35)
+ descriptions[0].push('Doble carne con una capa extra de cheddar fundido.','Naranja con agua mineral y hielo · 450 ml.','Refresco de naranja · 355 ml.')
+ select('#heading').textContent='Nuestro menú'
+ select('#action').textContent='Ver menú ↓'
+ const types=['Hamburguesas','Extras','Combos','Hamburguesas','Bebidas','Bebidas']
+ const filters=document.createElement('div')
+ filters.id='categories'
+ select('#cards').before(filters)
+ select('#cards').innerHTML=items.map((item,i)=>'<button style="order:'+ [0,3,2,1,4,5][i]+'"><img src="'+imageFor(i+1)+'" alt=""><div><b>'+item+'</b><p>'+descriptions[0][i]+'</p><strong>'+money(values[0][i])+' MXN</strong></div><i>+</i></button>').join('')
+ ;['Todo','Hamburguesas','Combos','Extras','Bebidas'].forEach((category,j)=>{
+ const b=document.createElement('button')
+ b.textContent=category
+ b.setAttribute('aria-pressed',j===0)
+ b.onclick=()=>{
+  Array.from(filters.children).forEach(el=>el.setAttribute('aria-pressed',el===b))
+  Array.from(select('#cards').children).forEach((el,i)=>el.hidden=j!==0&&types[i]!==category)
+ }
+ filters.append(b)
+ })
+}
 const popup=select('dialog'),body=select('#body')
 const show=html=>{body.innerHTML=html;if(!popup.open)popup.showModal()}
 select('#close').onclick=()=>popup.close()
@@ -69,4 +91,5 @@ function summary(){
 }
 select('#bag').onclick=summary;select('#bag').textContent=(booked?'Reservas':'Pedido')+' (0)'
 }
+
 

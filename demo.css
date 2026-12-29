@@ -52,3 +52,30 @@ dialog .cta,.line,label{display:block;margin-top:16px}
 input,select{font:inherit;padding:8px;width:100%;display:block}
 @media(max-width:740px){aside span{display:none}aside{font-size:12px}header{flex-wrap:wrap;gap:12px;font-size:14px}nav{order:3;width:100%;justify-content:start}.hero,#nosotros,#cards{grid-template-columns:1fr;gap:26px}.hero img,#nosotros img{height:320px}.hero img{order:2!important}h1{font-size:clamp(39px,11vw,65px)}#catalogo,#nosotros{margin:48px 0}#cards img{aspect-ratio:1.45}footer{flex-wrap:wrap}#bag{padding:8px 10px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.hero div,dialog[open]{animation:enter .45s ease-out}@keyframes enter{from{opacity:0;transform:translateY(15px)}}}
+.notice{text-align:center;padding:10px 6%;font-size:13px;font-weight:700;background:#ede9ff;color:#392674}
+#bag{background:var(--accent);color:var(--on);border:0}
+#cards button{transition:transform .25s}
+#cards button:hover{transform:translateY(-3px)}
+#cards button:focus-visible{outline:3px solid currentColor}
+#cards span{display:block;margin-top:7px}
+#catalogo{scroll-margin-top:15px}
+.fuego{--bg:#fff9ed;--fg:#34170e;--accent:#b92013;--on:#fff}
+.fuego #brand{color:#c02612;letter-spacing:-.07em;transform:skew(-7deg)}
+.fuego .hero{position:relative;overflow:hidden;background:#981909;color:#fff7da;padding:0;gap:0;border-radius:26px}
+.fuego .hero div{padding:9%}
+.fuego .hero img{border-radius:0;height:100%;max-height:540px;min-height:0;position:absolute;right:0;width:50%}
+.fuego h1{font-size:clamp(45px,5.3vw,84px);line-height:.93}
+.fuego .hero .cta{background:#ffd448;color:#391608}
+.fuego #catalogo{margin-top:46px}
+#categories{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+#categories button{border:1px solid #e1cdbb;border-radius:25px;padding:10px 17px;font-size:14px}
+#categories [aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.fuego #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fuego #cards button{background:white;border:1px solid #eedfc7;display:flex;gap:18px;align-items:center;padding:14px;border-radius:20px;box-shadow:0 4px 12px #49200009}
+.fuego #cards button[hidden]{display:none}
+.fuego #cards img{width:32%;aspect-ratio:1;flex:none;border-radius:14px;margin:0}
+.fuego #cards p{font-size:14px;line-height:1.4;margin:8px 0;font-weight:500}
+.fuego #cards strong{color:var(--accent)}
+.fuego #cards i{margin-left:auto;background:#ffdb55;padding:6px;border-radius:50%;width:36px;flex:none;text-align:center;font-style:normal}
+@media(max-width:940px){.fuego #cards{grid-template-columns:1fr}}
+@media(max-width:740px){.fuego .hero img{position:static;width:100%;height:225px}.fuego .hero div{padding:26px}.fuego #cards button{gap:10px;padding:10px}.fuego #cards b{font-size:20px}.fuego #cards p{font-size:12px}.fuego #cards i{width:28px;padding:3px}#categories button{font-size:13px;padding:8px 12px}.notice{font-size:12px}.fuego h1{font-size:clamp(36px,10vw,52px)}}
