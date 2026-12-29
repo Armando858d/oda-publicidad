@@ -1,0 +1,54 @@
+@font-face{font-family:Bric;src:url(bricolage-grotesque.woff2);font-weight:200 800}
+@font-face{font-family:Man;src:url(manrope.woff2);font-weight:200 800}
+*{box-sizing:border-box}
+html{scroll-padding:55px}
+body{--bg:#fff2d6;--fg:#73190c;--accent:#bc2710;--on:white;--font:Bric;--radius:24px;background:var(--bg);color:var(--fg);margin:0;font:17px Man,Arial,sans-serif}
+.marea{--bg:#fff6f1;--fg:#552b36;--accent:#793951;--font:Georgia;--radius:120px 120px 4px 4px}
+.ruta{--bg:#f2fbff;--fg:#072e4c;--accent:#006ca3;--font:Man}
+.asfalto,.corte{--bg:#141414;--fg:#fff;--accent:#cafe36;--on:black;--font:Impact;--radius:0}
+.corte{--bg:#091c1d;--accent:#e7bd7c;--font:Georgia}
+.brio{--bg:#082aaa;--fg:white;--accent:#ffdd44;--on:#151440;--radius:50px}
+.foto{--bg:#f7f4ec;--fg:#222;--accent:#222;--font:Georgia;--radius:0}
+a,button{cursor:pointer;text-decoration:none;color:inherit;font:inherit;font-weight:750;background:none;border:0;padding:0}
+aside,header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:18px}
+aside{position:sticky;top:0;z-index:3;background:#191630;color:white;font-size:13px;padding:12px 5%}
+aside a:last-child{color:#daff64}
+header,main,footer{width:min(90%,1240px);margin:auto}
+header{padding:24px 0}
+#brand{font:800 clamp(26px,3vw,44px) var(--font);letter-spacing:-.05em}
+#bag{border:1px solid;padding:10px 16px;border-radius:30px}
+.hero,#nosotros{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.hero img{order:2;height:clamp(440px,43vw,620px)}
+img{display:block;width:100%;object-fit:cover;border-radius:var(--radius)}
+h1,h2{font:800 clamp(54px,6vw,98px)/.98 var(--font);letter-spacing:-.055em;margin:0}
+h2{font-size:clamp(36px,4vw,60px);margin-bottom:24px}
+p{line-height:1.6;max-width:480px;margin:22px 0}
+.cta{display:inline-block;padding:15px 24px;background:var(--accent);color:var(--on);border-radius:32px}
+.fuego h1,.asfalto h1,.brio h1{text-transform:uppercase}
+.marea h1,.corte h1,.foto h1{font-style:italic;font-weight:400}
+.asfalto h1{font-weight:400;letter-spacing:0}
+.ruta .hero,.asfalto .hero,.foto .hero{position:relative;color:white;display:block;padding:8% 5%;isolation:isolate;overflow:hidden;border-radius:var(--radius)}
+.hero div{max-width:650px}
+:is(.ruta,.asfalto,.foto) .hero img{position:absolute;inset:0;z-index:-2;height:100%;object-position:center 43%}
+:is(.ruta,.asfalto,.foto) .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000c,#0003);z-index:-1}
+.marea .hero img,.brio .hero img{order:0}
+#catalogo,#nosotros{margin:70px 0}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#cards button{text-align:left}
+#cards img{aspect-ratio:1;margin-bottom:16px;transition:transform .3s}
+#cards button:hover img{transform:translateY(-7px)}
+#cards b{font:700 26px var(--font);display:block}
+#cards span{font-size:14px}
+#nosotros img{height:350px}
+footer{padding:28px 0;border-top:1px solid;font-size:14px}
+dialog{width:min(440px,94vw);padding:26px;border:none;max-height:90dvh;border-radius:18px;background:var(--bg);color:var(--fg)}
+dialog::backdrop{background:#111b}
+#close{position:absolute;right:10px;top:10px;background:black;color:white;border-radius:50%;width:36px;height:36px;font-size:24px}
+dialog h2{font-size:34px;margin:20px 0}
+dialog img{height:210px;border-radius:8px}
+dialog .cta,.line,label{display:block;margin-top:16px}
+.line{display:flex;border-bottom:1px solid;padding-bottom:12px;font-size:15px}
+.line button{font-size:25px}
+input,select{font:inherit;padding:8px;width:100%;display:block}
+@media(max-width:740px){aside span{display:none}aside{font-size:12px}header{flex-wrap:wrap;gap:12px;font-size:14px}nav{order:3;width:100%;justify-content:start}.hero,#nosotros,#cards{grid-template-columns:1fr;gap:26px}.hero img,#nosotros img{height:320px}.hero img{order:2!important}h1{font-size:clamp(39px,11vw,65px)}#catalogo,#nosotros{margin:48px 0}#cards img{aspect-ratio:1.45}footer{flex-wrap:wrap}#bag{padding:8px 10px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.hero div,dialog[open]{animation:enter .45s ease-out}@keyframes enter{from{opacity:0;transform:translateY(15px)}}}
