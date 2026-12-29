@@ -65,7 +65,7 @@ campaigns.forEach(([id,name,category,cover],i)=>{
  const b=button(clips,'<img alt="" src="'+id+'-'+cover+'.jpg"><span>0:10</span><svg><use href="#play"/></svg><b>'+name+'</b>',()=>show(true,i))
  b.setAttribute('aria-label','Reproducir '+name)
 })
-const controls=document.querySelectorAll('.controls button')
+const controls=document.querySelectorAll('#videos .controls button')
 function arrows(){
  controls[0].disabled=clips.scrollLeft<2
  controls[1].disabled=clips.scrollLeft+clips.clientWidth>=clips.scrollWidth-2
@@ -116,8 +116,59 @@ setInterval(()=>{if(auto&&!document.hidden&&!modal.open)gallery.querySelectorAll
 $('.more').onclick=()=>{expanded=!expanded;filter(-1);$('#muestras').scrollIntoView()}
 filter(-1)
 const menu=$('nav'),toggle=$('.toggle')
-toggle.onclick=()=>toggle.setAttribute('aria-expanded',menu.classList.toggle('open'))
-menu.onclick=()=>{if(menu.classList.contains('open'))toggle.click()}
+function openMenu(open){
+ menu.classList.toggle('open',open)
+ toggle.setAttribute('aria-expanded',open)
+ toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')
+}
+toggle.onclick=()=>openMenu(!menu.classList.contains('open'))
+menu.onclick=()=>openMenu(false)
+document.addEventListener('click',event=>{if(!event.target.closest('header'))openMenu(false)})
+document.addEventListener('focusin',event=>{if(!event.target.closest('header'))openMenu(false)})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&menu.classList.contains('open')){openMenu(false);toggle.focus()}
+})
+matchMedia('(max-width:1120px)').addEventListener('change',()=>openMenu(false))
+const figures=$('#figures'),artPlay=$('#art-play'),pieces=[...figures.children]
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let cycling=!reduced.matches,delayUntil=0,visible=false
+const pieceIndex=()=>Math.round(figures.scrollLeft/figures.clientWidth)||0
+function movePiece(delta){
+ const next=(pieceIndex()+delta+pieces.length)%pieces.length
+ figures.scrollTo({left:figures.clientWidth*next,behavior:reduced.matches||Math.abs(pieceIndex()-next)>1?'instant':'smooth'})
+}
+function updateArt(){
+ const i=pieceIndex()
+ $('#piece-name').textContent=pieces[i].dataset.title
+ $('#piece-count').textContent=(i+1)+' / '+pieces.length
+}
+function syncArt(){
+ artPlay.textContent=cycling?'Ⅱ':'▶'
+ artPlay.title=cycling?'Pausar figuras':'Reproducir figuras'
+ artPlay.setAttribute('aria-label',artPlay.title)
+}
+function postpone(){delayUntil=Date.now()+8000}
+figures.addEventListener('scroll',updateArt,{passive:true})
+figures.addEventListener('pointerdown',postpone)
+figures.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();postpone();movePiece(e.key==='ArrowRight'?1:-1)
+ }
+}
+$('#art-prev').onclick=()=>{postpone();movePiece(-1)}
+$('#art-next').onclick=()=>{postpone();movePiece(1)}
+artPlay.onclick=()=>{cycling=!cycling;syncArt();delayUntil=Date.now()+1200}
+reduced.onchange=()=>{cycling=!reduced.matches;syncArt()}
+new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting
+ if(visible)delayUntil=Date.now()+4200
+},{threshold:0.35}).observe(figures)
+setInterval(()=>{
+ if(cycling&&visible&&!document.hidden&&!modal.open&&Date.now()>delayUntil&&!figures.matches(':active')){
+  movePiece(1);delayUntil=Date.now()+4800
+ }
+},300)
+syncArt()
 const seek=$('.player input'),pause=$('#pause'),sound=$('#sound')
 pause.onclick=video.onclick=()=>video.paused?video.play().catch(()=>{}):video.pause()
 video.onplay=()=>{pause.textContent='Ⅱ';pause.setAttribute('aria-label','Pausar')}
@@ -142,4 +193,29 @@ $('#full').onclick=async()=>{
 document.onfullscreenchange=()=>video.controls=document.fullscreenElement===video
 
 
+
+const menuLinks=[...menu.querySelectorAll('a')]
+function markSection(){
+ const active=menuLinks.find(a=>{
+  const box=document.querySelector(a.hash).getBoundingClientRect()
+  return box.top<=innerHeight*.33&&box.bottom>innerHeight*.33
+ })
+ for(const link of menuLinks){
+  if(link===active)link.setAttribute('aria-current','location')
+  else link.removeAttribute('aria-current')
+ }
+}
+markSection()
+let updatePending=false
+window.addEventListener('scroll',()=>{
+ if(updatePending)return
+ updatePending=true
+ requestAnimationFrame(()=>{markSection();updatePending=false})
+},{passive:true})
+toggle.addEventListener('keydown',e=>{
+ if(e.key==='Tab'&&!e.shiftKey&&menu.classList.contains('open')){
+  e.preventDefault()
+  menuLinks[0].focus({preventScroll:true})
+ }
+})
 

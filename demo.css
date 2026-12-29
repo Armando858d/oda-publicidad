@@ -79,3 +79,20 @@ input,select{font:inherit;padding:8px;width:100%;display:block}
 .fuego #cards i{margin-left:auto;background:#ffdb55;padding:6px;border-radius:50%;width:36px;flex:none;text-align:center;font-style:normal}
 @media(max-width:940px){.fuego #cards{grid-template-columns:1fr}}
 @media(max-width:740px){.fuego .hero img{position:static;width:100%;height:225px}.fuego .hero div{padding:26px}.fuego #cards button{gap:10px;padding:10px}.fuego #cards b{font-size:20px}.fuego #cards p{font-size:12px}.fuego #cards i{width:28px;padding:3px}#categories button{font-size:13px;padding:8px 12px}.notice{font-size:12px}.fuego h1{font-size:clamp(36px,10vw,52px)}}
+aside .theme{height:36px;width:36px;border:0}
+aside{gap:8px;padding:6px 4%}
+aside #quote{color:#daff64;margin-left:auto}
+aside span{margin:auto}
+html[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body{--bg:#16141e;--fg:#faf7ff;--accent:#c5b3ff;--on:#160f23}
+[data-theme=dark] .marea{--bg:#26191f;--accent:#ffccd9}
+[data-theme=dark] .ruta{--bg:#071d2c;--accent:#8de6ff}
+[data-theme=dark] .brio{--bg:#081649;--accent:#ffdf51}
+[data-theme=dark] .corte{--bg:#091c1d;--accent:#e7bd7c}
+[data-theme=dark] .asfalto{--bg:#141414;--accent:#cafe36}
+[data-theme=dark] .fuego{--bg:#241511;--accent:#ffbc64}
+[data-theme=dark] .fuego #brand{color:#ff9469}
+[data-theme=dark] .fuego #cards button{background:#351e17;border-color:#664438}
+[data-theme=dark] .fuego #cards i,[data-theme=dark] #categories [aria-pressed=true]{color:#25150d}
+[data-theme=dark] .notice{background:#302547;color:#eee6ff}
+@media(max-width:420px){aside{font-size:11px}.notice{font-size:12px}}
