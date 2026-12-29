@@ -62,7 +62,7 @@ let touch
 photo.ontouchstart=e=>touch=e.touches[0].clientX
 photo.ontouchend=e=>{let dx=touch-e.changedTouches[0].clientX;if(Math.abs(dx)>55)step(dx<0?1:-1)}
 campaigns.forEach(([id,name,category,cover],i)=>{
- const b=button(clips,'<img alt="" src="'+id+'-'+cover+'.jpg?v=13"><span>0:10</span><svg><use href="#play"/></svg><b>'+name+'</b>',()=>show(true,i))
+ const b=button(clips,'<img alt="" src="'+id+'-'+cover+'.jpg?v=13"><span><svg aria-hidden="true"><use href="#play"/></svg>0:10</span><b>'+name+'</b>',()=>show(true,i))
  b.setAttribute('aria-label','Reproducir '+name)
 })
 const controls=document.querySelectorAll('#videos .controls button')
@@ -109,7 +109,7 @@ function filter(index){
  })
  document.querySelectorAll('#muestras .filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index+1))
  $('.more').hidden=index>=0
- $('.more').textContent=expanded?'Volver a los carruseles ↑':'Ver las 30 imágenes ↓'
+ $('.more').textContent=expanded?'Ver menos ↑':'Ver las 30 fotos ↓'
 }
 setInterval(()=>{if(auto&&!document.hidden&&!modal.open)gallery.querySelectorAll('.album').forEach(c=>c.advance())},350)
 ;['Todos',...campaigns.map(c=>c[2])].forEach((name,i)=>button($('#muestras .filters'),name,()=>{expanded=false;filter(i-1)}))
@@ -122,7 +122,7 @@ function openMenu(open){
  toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')
 }
 toggle.onclick=()=>openMenu(!menu.classList.contains('open'))
-menu.onclick=()=>openMenu(false)
+menu.onclick=e=>{if(e.target.hash==='#equipo')$('#equipo').open=true;openMenu(false)}
 document.addEventListener('click',event=>{if(!event.target.closest('header'))openMenu(false)})
 document.addEventListener('focusin',event=>{if(!event.target.closest('header'))openMenu(false)})
 document.addEventListener('keydown',event=>{
@@ -141,6 +141,7 @@ function updateArt(){
  const i=pieceIndex()
  $('#piece-name').textContent=pieces[i].dataset.title
  $('#piece-count').textContent=(i+1)+' / '+pieces.length
+ $('#art-quote').dataset.cotiza=pieces[i].dataset.title.startsWith('Cuadro')?'cuadro':'figura'
 }
 function syncArt(){
  artPlay.textContent=cycling?'Ⅱ':'▶'

@@ -147,3 +147,80 @@ small svg{display:none}
 @media(max-width:800px){.hero h1{font-size:min(14vw,76px);margin:17px 0 22px}.hero .pitch small{font-size:10px}.hero p{font-size:17px}.hero{gap:26px}.block h2{font-size:clamp(32px,6.7vw,46px)}.hero .fan{width:90%}.tech a{padding:22px}.tech h3{font-size:23px}}
 @media(max-width:360px){#artban .art-actions .btn{font-size:13px}#artban{padding:20px 12px}.art-bar button{width:40px;height:40px}}
 
+/* Compact portfolio */
+#videos .row,#web .row{display:flex;align-items:center;justify-content:space-between;margin:0}
+#videos .controls,#web .controls{position:static}
+#videos h2,#web h2,#muestras h2,#soluciones h2{margin:0}
+#web .row{margin-bottom:18px}
+#videos .clips b{color:white;left:16px;bottom:16px;font-size:clamp(18px,1.8vw,25px);text-shadow:0 1px 6px #13112399}
+.clips span svg{width:13px;height:13px;padding:0;background:none}
+#muestras .proof{padding:0;margin:19px auto 0;display:block;text-align:center;background:none;font-size:15px;color:var(--blue)}
+.samples-link:hover{text-decoration:underline}
+#web .quote{margin-top:26px;gap:14px}
+#web .quote p{margin:0}
+#web .btn{padding:13px 20px}
+#soluciones .tech{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+#soluciones .tech a{display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:20px;gap:10px}
+#soluciones .tech span{font-size:22px;color:var(--blue)}
+#soluciones .tech h3{font-size:clamp(18px,1.5vw,22px);margin:0;font-weight:700}
+#plan{align-items:center}
+#plan .services{list-style:none;padding:0;margin:0}
+#plan li{font-weight:650;font-size:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+#plan li:before{content:'✓';color:var(--blue);margin-right:12px}
+#junta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 4%;margin-bottom:44px}
+#junta h2{font-size:clamp(26px,3vw,38px);margin:0}
+#junta .btn{margin:0;padding:14px 18px}
+#artban{display:grid;grid-template-areas:'view copy links';grid-template-columns:180px 1fr auto;align-items:center;gap:28px;padding:0 40px 0 0;width:min(88%,960px);margin:0 auto 56px;overflow:hidden;border:0}
+#artban .art-copy{padding:0}
+#artban h2{font-size:clamp(24px,2.5vw,32px);line-height:1.13;letter-spacing:-.03em;margin:9px 0 0;text-wrap:balance}
+#artban small{font-size:11px;letter-spacing:1.4px}
+#artban .art-view{position:relative;border-radius:0;margin:0;width:100%;height:auto;box-shadow:none}
+#artban #figures{border-radius:0}
+#artban .piece{aspect-ratio:1}
+#artban .piece img{object-fit:cover}
+#artban .art-bar{position:absolute;bottom:0;left:0;right:0;justify-content:center;padding:16px 0 2px;gap:0;background:linear-gradient(transparent,#000b);color:white}
+#artban .art-bar div{display:none}
+#artban .art-bar button{border:0;width:44px;height:42px;background:none;color:white;text-shadow:0 2px 4px black}
+#artban .art-bar button:hover{background:#0005}
+#artban .art-actions{align-self:center;display:flex;flex-direction:column;justify-content:center;gap:5px;width:auto}
+#artban .art-actions .btn{padding:11px 22px;min-height:42px;justify-content:center;font-size:15px}
+#artban .art-actions a:last-child{padding:6px 0;font-size:14px}
+@media(max-width:900px){
+ #soluciones .tech{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #artban{grid-template-columns:160px 1fr auto;gap:20px;padding-right:24px}
+ #artban h2{font-size:23px}
+}
+@media(max-width:680px){
+ #artban{grid-template-columns:42% minmax(0,1fr);grid-template-areas:'view copy' 'view links';gap:8px 14px;padding:0 10px 0 0;width:92%;margin-bottom:35px;border-radius:16px}
+ #artban .art-copy{align-self:end;padding:12px 0 0}
+ #artban .art-view{align-self:stretch;display:flex;max-height:225px}
+ #artban #figures{width:100%}
+ #artban .piece{height:100%;min-height:170px}
+ #artban .art-actions{align-self:start;flex-flow:row wrap;justify-content:flex-start;gap:2px 8px;padding-bottom:10px}
+ #artban h2{font-size:clamp(18px,4.8vw,22px);margin-top:5px}
+ #artban small{font-size:9px;letter-spacing:1px}
+ #artban .art-actions .btn{padding:10px 12px;width:auto;font-size:14px}
+ #artban .art-actions a:last-child{font-size:12px;padding:10px 0}
+ #artban .art-bar button{width:33%;height:40px}
+ #artban .art-bar{padding-top:8px}
+ #junta{flex-wrap:wrap;padding:22px}
+ #plan{gap:14px}
+ #plan .btn{margin-top:15px}
+ #plan li{font-size:16px}
+ #soluciones .tech{grid-template-columns:1fr;gap:0}
+ #soluciones .tech a{border-width:0 0 1px;border-radius:0;background:none;padding:14px 2px}
+ #soluciones .tech h3{font-size:17px}
+ #web .row h2{font-size:26px}
+ #web .quote{margin-top:18px}
+ #web .quote p{font-size:14px}
+ #web .quote .btn{font-size:14px;padding:12px 14px;gap:5px}
+}
+@media(min-width:480px) and (max-width:680px){#artban{grid-template-columns:180px 1fr}}
+#artban .art-bar #art-play{background:transparent;color:white;font-size:16px}
+#artban .art-bar{background:linear-gradient(transparent,#110d20dc)}
+@media(max-width:540px){
+ #videos .clips{grid-auto-columns:calc((100% - 12px)/2)}
+ #videos .clips button{border-radius:15px;aspect-ratio:9/15}
+ #videos .clips b{font-size:clamp(15px,4vw,19px);left:10px;bottom:13px}
+ #videos .clips span{left:8px;top:10px}
+}

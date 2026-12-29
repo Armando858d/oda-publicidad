@@ -20,7 +20,7 @@ const pic=(k,n)=>(k==='foto'?['marea-3','brio-1','asfalto-2'][n]:k+'-'+n)+'.jpg?
 const wa=t=>'https://wa.me/524492795557?text='+encodeURIComponent('Hola ODA, '+t)
 const rail=document.querySelector('#sites')
 if(rail){
- rail.innerHTML=sites.map(([type,name,key,,headline,,,,imgs])=>'<a class="project '+key+'" href="ejemplo.html?v=13&negocio='+key+'"><div><img loading="lazy" src="'+pic(key,imgs[0])+'" alt=""><b>'+name+'</b></div><strong>'+type+' ↗</strong><span>Abrir vista previa</span></a>').join('')
+ rail.innerHTML=sites.map(([type,name,key,,headline,,,,imgs])=>'<a class="project '+key+'" href="ejemplo.html?v=13&negocio='+key+'"><div><img loading="lazy" src="'+pic(key,imgs[0])+'" alt=""><b>'+name+'</b></div><strong>'+type+' ↗</strong></a>').join('')
  document.querySelectorAll('#web .controls button').forEach((b,i)=>b.onclick=()=>rail.scrollBy({left:(i?1:-1)*(rail.firstChild.offsetWidth+18),behavior:'smooth'}))
  const update=()=>{const buttons=document.querySelectorAll('#web .controls button');buttons[0].disabled=rail.scrollLeft<2;buttons[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2}
  rail.onscroll=update
