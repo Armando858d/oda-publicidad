@@ -1,7 +1,7 @@
 const sites=[
  ['Restaurante','Doble Fuego','fuego','Menú','El antojo se sirve doble.','Hamburguesas a la plancha, pan suave y mucho cheddar.','Explorar menú',['Doble clásica','Papas crujientes','Combo de la casa'],[2,3,1,2]],
  ['Cosméticos','Marea','marea','Catálogo','Tu ritual de cada día.','Descubre la colección Luz de Mar para el cuidado de tu piel.','Ver colección',['Sérum facial','Aceite luminoso','Esencia floral'],[3,2,1,0]],
- ['Viajes','Ruta Azul','ruta','Destinos','Tu próxima parada, el mar.','Viaja en autobús por la costa del Pacífico. Elige tu próxima escapada.','Explorar destinos',['Puerto Vallarta','Punta Mita','Sayulita'],[0,3,0,1]],
+ ['Viajes','Ruta Azul','ruta','Destinos','Tu próxima parada, el mar.','Viaja en autobús por la costa del Pacífico. Elige tu próxima escapada.','Explorar destinos',['Puerto Vallarta','Punta Mita','Sayulita'],[3,3,1,2]],
  ['Barbería','Corte Fino','corte','Servicios','Un corte a tu medida.','Degradados, diseños y cuidado de barba en un solo lugar.','Ver servicios',['Degradado','Diseño a navaja','Perfilado de barba'],[3,0,2,3]],
  ['Moda urbana','Asfalto','asfalto','Colección','Viste la calle.','Prendas amplias y accesorios para moverte por la ciudad.','Ver colección',['Tenis Urban','Lentes Eclipse','Sudadera Lima'],[1,0,2,3]],
  ['Bebidas','Brío','brio','Bebidas','Naranja en cada burbuja.','Una barra de bebidas cítricas, con hielo y fruta fresca.','Ver bebidas',['Naranja mineral','Brío en lata','Cítrico de la casa'],[0,1,2,3]],
@@ -16,11 +16,11 @@ const descriptions=[
  ['Suela ancha y acabado metalizado.','Montura negra con acabado brillante.','Corte amplio y capucha ajustable.'],
  ['Jugo de naranja y agua mineral · 450 ml.','Refresco de naranja · 355 ml.','Mezcla de cítricos con hielo · 500 ml.'],
  ['Sesión individual de 45 minutos y 5 fotos editadas.','Fotografía de catálogo para 5 productos.','Sesión en exteriores y 12 fotografías editadas.']]
-const pic=(k,n)=>(k==='foto'?['marea-3','brio-1','asfalto-2'][n]:k+'-'+n)+'.jpg'
+const pic=(k,n)=>(k==='foto'?['marea-3','brio-1','asfalto-2'][n]:k+'-'+n)+'.jpg?v=13'
 const wa=t=>'https://wa.me/524492795557?text='+encodeURIComponent('Hola ODA, '+t)
 const rail=document.querySelector('#sites')
 if(rail){
- rail.innerHTML=sites.map(([type,name,key,,headline,,,,imgs])=>'<a class="project '+key+'" href="ejemplo.html?negocio='+key+'"><div><img loading="lazy" src="'+pic(key,imgs[0])+'" alt=""><b>'+name+'</b></div><strong>'+type+' ↗</strong><span>Abrir vista previa</span></a>').join('')
+ rail.innerHTML=sites.map(([type,name,key,,headline,,,,imgs])=>'<a class="project '+key+'" href="ejemplo.html?v=13&negocio='+key+'"><div><img loading="lazy" src="'+pic(key,imgs[0])+'" alt=""><b>'+name+'</b></div><strong>'+type+' ↗</strong><span>Abrir vista previa</span></a>').join('')
  document.querySelectorAll('#web .controls button').forEach((b,i)=>b.onclick=()=>rail.scrollBy({left:(i?1:-1)*(rail.firstChild.offsetWidth+18),behavior:'smooth'}))
  const update=()=>{const buttons=document.querySelectorAll('#web .controls button');buttons[0].disabled=rail.scrollLeft<2;buttons[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2}
  rail.onscroll=update
@@ -93,3 +93,5 @@ select('#bag').onclick=summary;select('#bag').textContent=(booked?'Reservas':'Pe
 }
 
 
+
+if(document.body.classList.contains('ruta')){document.querySelector('#banner').src='ruta.jpg?v=13';const credits=document.createElement('a');credits.href='fotos-ruta.txt';credits.textContent='Créditos de fotografía';document.querySelector('footer').append(credits)}

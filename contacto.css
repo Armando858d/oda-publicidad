@@ -27,3 +27,13 @@ body:has(#contactBox[open]){overflow:hidden}
 #artban .art-actions .btn{color:white}
 @media(max-width:760px){#figures .piece{aspect-ratio:1}.art-actions{gap:10px}}
 @media(min-width:861px){#artban{grid-template-columns:1fr minmax(0,46%)}}
+#contactBox{width:min(94vw,480px);max-height:92dvh;overflow:auto;padding:24px;overscroll-behavior:contain}
+#contactBox h2{font:800 27px/1.15 Man,Arial,sans-serif;letter-spacing:-.04em;margin-bottom:18px}
+#contactBox label{font-size:15px;margin:12px 0 5px;font-weight:700}
+#contactBox :is(input,select,textarea){width:100%;box-sizing:border-box;font:500 16px/1.35 Man,Arial,sans-serif;background:transparent;color:inherit;border:1px solid #a89fb9;border-radius:10px;padding:10px 11px;min-height:44px}
+#contactBox :is(input,textarea)::placeholder{color:#696477}
+[data-theme=dark] #contactBox :is(input,textarea)::placeholder{color:#c8c0d5}
+#contactBox .waHelp{font-size:13px;text-align:center;color:inherit;margin:10px 0 0}
+#contactBox .sendWa{margin-top:12px}
+#contactBox .toArt{margin-top:12px}
+@media(max-width:540px){#contactBox{padding:20px 16px}#contactBox h2{font-size:23px}#contactBox label{font-size:14px}}

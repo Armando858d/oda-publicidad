@@ -2,14 +2,14 @@ const campaigns = [
  ['marea','Marea','Cosméticos',3,'Sérum facial Luz de Mar','Gotero frente al atardecer','Aplicación del sérum','Frasco entre flores','Retrato al atardecer'],
  ['fuego','Doble Fuego','Comida',2,'Cartel de hamburguesa doble','Queso sobre carne a la plancha','Papas fritas en el aire','Combo con bebida','Hamburguesa en mano'],
  ['asfalto','Asfalto','Moda',1,'Cartel de moda urbana','Tenis sobre patineta','Salto en la pista','Retrato con sudadera','Vista de la ciudad'],
- ['ruta','Ruta Azul','Viajes',0,'Cartel de viaje en autobús','Ruta por la costa','Asientos con vista al mar','Pasajera en la ventana','Playa del Pacífico'],
+ ['ruta','Ruta Azul','Viajes',3,'Playa de Puerto Vallarta','Detalle de un autobús azul','Playa en Punta Mita','Calle de Sayulita','Costa de Puerto Vallarta'],
  ['brio','Brío','Bebidas',1,'Refresco de naranja','Naranjas bajo el agua','Refresco con hielo','Lata bajo el sol','Burbujas de naranja'],
  ['corte','Corte Fino','Barberías',2,'Anuncio de corte degradado','Detalle del corte','Sillón de barbería','Diseño de rayo','Resultado en el espejo']
 ]
 const $=s=>document.querySelector(s)
 const clips=$('.clips'),gallery=$('.gallery'),modal=$('dialog'),video=$('video'),photo=$('.stage img')
 const pictures=campaigns.flatMap(([id,name,category,cover,...photos],index)=>photos.map((alt,n)=>({
- src:n?id+'-'+(n-1)+'.jpg':id+(id==='brio'?'.webp':'.jpg'),alt,name,category,index,n
+ src:(n?id+'-'+(n-1)+'.jpg':id+(id==='brio'?'.webp':'.jpg'))+(id==='ruta'?'?v=13':''),alt,name,category,index,n
 })))
 const button=(parent,html,action)=>{
  const b=document.createElement('button')
@@ -31,7 +31,7 @@ function show(isVideo,i,group=pictures){
  if(!modal.open)modal.showModal()
  if(playing){
   const [id,name]=campaigns[position]
-  video.src=id+'.mp4?v=4'
+  video.src=id+'.mp4?v=13'
   video.poster=clips.children[position].firstElementChild.src
   video.setAttribute('aria-label',name)
   video.play().catch(()=>{})
@@ -62,7 +62,7 @@ let touch
 photo.ontouchstart=e=>touch=e.touches[0].clientX
 photo.ontouchend=e=>{let dx=touch-e.changedTouches[0].clientX;if(Math.abs(dx)>55)step(dx<0?1:-1)}
 campaigns.forEach(([id,name,category,cover],i)=>{
- const b=button(clips,'<img alt="" src="'+id+'-'+cover+'.jpg"><span>0:10</span><svg><use href="#play"/></svg><b>'+name+'</b>',()=>show(true,i))
+ const b=button(clips,'<img alt="" src="'+id+'-'+cover+'.jpg?v=13"><span>0:10</span><svg><use href="#play"/></svg><b>'+name+'</b>',()=>show(true,i))
  b.setAttribute('aria-label','Reproducir '+name)
 })
 const controls=document.querySelectorAll('#videos .controls button')

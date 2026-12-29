@@ -16,25 +16,76 @@
  document.body.append(float,dialog)
  const sel=dialog.querySelector('select'),note=dialog.querySelector('textarea'),send=dialog.querySelector('.sendWa')
  const demo=!!document.querySelector('#brand')
+ const fields={
+  general:[['¿A qué se dedica tu negocio?','Ej. Pastelería'],['¿En qué te podemos ayudar?','Ej. Quiero recibir más pedidos']],
+  plan:[['¿Qué vendes u ofreces?','Ej. Desayunos a domicilio'],['¿Dónde publicas?',['Instagram','Facebook','TikTok','Varias redes','Aún no tengo redes']],['¿Qué buscas?',['Recibir pedidos','Conseguir citas','Dar a conocer mi marca','Aprender a usar mis redes']]],
+  redes:[['¿Qué necesitas publicar?',['Imágenes','Videos cortos','Imágenes y videos']],['¿Cuántas piezas y para cuándo?','Ej. 3 reels para el viernes'],['¿Ya tienes fotos o videos?',['Sí','Solo algunos','Necesito ayuda con el material']]],
+  web:[['¿Qué tipo de página buscas?',['Página para mi negocio','Tienda en línea','Menú o catálogo','Reservas y citas','Rediseño de mi sitio','Otra opción']],['¿Cuál es tu giro?','Ej. Cafetería'],['¿Qué debe poder hacer tu cliente?','Ej. Elegir productos y pedir por WhatsApp']],
+  cuadro:[['¿Qué quieres en el cuadro?','Ej. El logo de mi local'],['¿Qué tamaño te gustaría?','Ej. 60 × 90 cm'],['¿Cuántos cuadros necesitas?','Ej. 2']],
+  figura:[['¿Qué quieres convertir en figura?','Ej. La mascota de mi marca'],['¿De qué altura?','Ej. 15 cm'],['¿Cuántas piezas necesitas?','Ej. 10']],
+  auto:[['¿Qué tarea quieres automatizar?','Ej. Actualizar inventario'],['¿Qué usas actualmente?','Ej. Excel y WhatsApp'],['¿Con qué frecuencia la haces?',['Varias veces al día','A diario','Cada semana','Cada mes']]],
+  juego:[['¿Para qué sería el juego?','Ej. Una promoción en mi tienda'],['¿Dónde se jugará?',['Celular','Computadora','Ambos','Pantalla en un evento']],['¿Qué idea tienes?','Ej. Un reto de puntos con mi mascota']],
+  calculo:[['¿Qué quieres calcular?','Ej. Costo de fabricación'],['¿Qué datos utilizas?','Ej. Materiales y horas de trabajo'],['¿Cómo lo haces hoy?','Ej. Una hoja de cálculo']],
+  mejora:[['¿Qué programa utilizas?','Nombre del sistema'],['¿Qué necesitas cambiar?','Ej. Agregar reportes de ventas'],['¿Dónde lo utilizas?',['Computadora','Celular','Navegador web','Varios dispositivos']]],
+  venta:[['¿Qué tipo de negocio tienes?','Ej. Tienda de ropa'],['¿Cuántas cajas o sucursales tienes?','Ej. 2 cajas en un local'],['¿Qué funciones necesitas?','Ej. Inventario, tickets y cortes de caja']],
+  asesoria:[['¿Qué redes quieres trabajar?','Ej. Instagram y Facebook'],['¿Qué te gustaría aprender?','Ej. Cómo publicar reels'],['¿Cuándo puedes reunirte?','Ej. Martes después de las 5 pm']]
+ }
+ const form=document.createElement('div')
+ form.id='questions'
+ sel.after(form)
+ const drafts=new Map()
+
  function update(){
   const id=sel.value
-  const service=id==='general'?'Necesito orientación para mi negocio.':'Me interesa cotizar el servicio de '+options[id]+'.'
-  const extra=id==='web'&&demo?' Me gustó el ejemplo de '+document.querySelector('#brand').textContent+'.':''
-  send.href=wa+encodeURIComponent('Hola ODA. '+service+extra+(note.value.trim()?'\n'+note.value.trim():''))
-  dialog.querySelector('.toArt').hidden=!['cuadro','figura'].includes(id)
-  note.placeholder=['cuadro','figura'].includes(id)?'Idea, tamaño y cantidad aproximada':'Cuéntanos tu idea'
+  const lines=['Hola ODA, '+(id==='general'?'necesito orientación.':'me gustaría una cotización.'),'Servicio: '+options[id]]
+  if(id==='web'&&demo)lines.push('Ejemplo: '+document.querySelector('#brand').textContent)
+  const answers=Array.from(form.querySelectorAll('input,select'),el=>el.value)
+  drafts.set(id,{answers,note:note.value})
+  answers.forEach((v,i)=>{if(v.trim())lines.push(fields[id][i][0]+' '+v.trim())})
+  if(note.value.trim())lines.push('Detalles: '+note.value.trim())
+  send.href=wa+encodeURIComponent(lines.join('\n'))
  }
- sel.onchange=note.oninput=update
+ function renderQuestions(){
+  const id=sel.value
+
+  const previous=drafts.get(id)
+  form.replaceChildren()
+  fields[id].forEach(([question,config],i)=>{
+   const label=document.createElement('label')
+   label.textContent=question
+   const input=document.createElement(Array.isArray(config)?'select':'input')
+   input.id=label.htmlFor='answer'+i
+   if(Array.isArray(config)){
+    input.add(new Option('Elige una opción',''))
+    config.forEach(v=>input.add(new Option(v,v)))
+   }else{
+    input.maxLength=125
+    input.placeholder=config
+   }
+   input.value=previous?.answers[i]||''
+   form.append(label,input)
+  })
+  note.value=previous?.note||''
+  note.rows=2
+  note.maxLength=240
+  note.placeholder='Algo más que debamos saber'
+  dialog.querySelector('.toArt').hidden=!['cuadro','figura'].includes(id)
+  update()
+ }
+ sel.onchange=renderQuestions
+ form.oninput=form.onchange=note.oninput=update
+ send.insertAdjacentHTML('afterend','<p class="waHelp">Revisa el mensaje y pulsa Enviar en WhatsApp.</p>')
+ send.onclick=update
  dialog.querySelector('.dismiss').onclick=()=>dialog.close()
  dialog.onclick=e=>{
   if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
  function openQuote(id){
   sel.value=id
-  update()
-  dialog.showModal()
+  renderQuestions()
+  dialog.showModal();dialog.scrollTop=0
  }
  document.querySelectorAll('[data-service]').forEach((a,i)=>a.dataset.cotiza=['auto','juego','calculo','mejora','venta'][i])
- for(const [selector,id] of Object.entries({'.mast .btn':'general','.pitch .btn':'plan','#plan .btn':'plan','#cotizar':'web','#quote':'web'})){
+ for(const [selector,id] of Object.entries({'.mast .btn':'general','.pitch .btn':'plan','#plan .btn':'plan','#cotizar':'web','#quote':'web','#junta .btn':'asesoria'})){
   const link=document.querySelector(selector)
   if(link)link.dataset.cotiza=id
  }
@@ -47,4 +98,6 @@
   openQuote(a.dataset.cotiza||'web')
  })
 })()
+
+
 

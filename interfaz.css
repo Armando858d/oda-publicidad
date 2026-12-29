@@ -106,3 +106,44 @@ h2{line-height:1.1}
 #menu a[aria-current=location]:not(.extra){text-underline-offset:6px;text-decoration:underline;text-decoration-thickness:2px}
 @media(max-width:600px){.art-bar div{min-height:56px;display:flex;flex-direction:column;justify-content:center}.hero h1{font-size:clamp(44px,13.8vw,78px)}}
 @media(min-width:801px) and (max-width:980px){.hero .actions{flex-wrap:wrap}}
+/* Typography and portfolio */
+body{background:var(--bg)}
+h1,h2,h3,.clips b,.quote strong{font-family:Man,Arial,sans-serif;letter-spacing:-.035em;line-height:1.13;font-weight:800}
+h1{font-size:clamp(58px,6.25vw,94px);line-height:1.02;letter-spacing:-.045em;word-spacing:.05em;margin:21px 0 25px}
+h1 em{display:inline}
+h1 br{display:initial}
+h2{font-size:clamp(34px,3.6vw,54px)}
+h3{font-size:25px}
+p{font-weight:450;line-height:1.6}
+small{letter-spacing:1.15px;font-size:12px}
+small svg{display:none}
+.hero .pitch small{color:var(--blue)}
+.hero p{max-width:425px;font-size:clamp(17px,1.4vw,20px)}
+.hero .fan button{border-width:4px;border-radius:14px}
+.hero .fan button:nth-child(3){transform:rotate(-2deg)}
+.hero .fan button:nth-child(2){transform:rotate(10deg)}
+.hero .fan button:first-child{transform:rotate(-10deg)}
+#junta,.proof{background:var(--tint)}
+.tech a:nth-child(n){background:var(--panel);border:1px solid var(--line);gap:12px;border-radius:14px}
+.tech a:nth-child(n) b{color:var(--blue)}
+.tech a small{color:var(--copy);text-transform:none;font-size:13px;letter-spacing:0}
+.tech a p{margin-bottom:8px}
+#artban{background:#241d33;color:#fff9ec;grid-template-columns:1fr minmax(0,42%);border-radius:18px;gap:18px 6%;padding:clamp(24px,4vw,52px)}
+#artban small{color:#ffd67a;letter-spacing:2px}
+#artban h2{font-size:clamp(36px,3.7vw,54px);letter-spacing:-.04em;line-height:1.08}
+#artban p{color:#f0e8f8;margin-top:14px}
+#artban .art-actions .btn{color:#251e31;background:#ffda82;font-size:15px;padding:13px 18px}
+#artban .art-actions .btn+.btn{background:transparent;border:1px solid #a59ab8;color:white}
+#artban .art-actions a:last-child{color:#fff3d7;font-size:14px}
+#artban .art-view{background:#372e47;overflow:hidden}
+#artban .art-bar{padding:10px 12px}
+#artban .art-bar button{color:white;border-color:#817590}
+#artban #art-play{background:#ffda82;color:#21182d}
+#artban #piece-count{color:#e9deef}
+#artban .art-bar b{font-size:15px}
+#artban #figures .piece{background:#372e47}
+#artban .art-actions{gap:12px}
+@media(max-width:860px){#artban{grid-template-columns:100%;gap:18px;padding:23px 18px}#artban .art-view{max-width:440px}#artban .art-actions{display:grid;grid-template-columns:1fr 1fr;text-align:center;width:100%;gap:8px}#artban .art-actions a:last-child{grid-column:1/-1}#artban .art-actions .btn{padding:12px 7px;width:100%;justify-content:center;font-size:14px}#artban .art-copy{padding:0}#artban h2{font-size:32px}#artban .art-bar{padding:7px 8px}#artban .art-bar b{font-size:13px}}
+@media(max-width:800px){.hero h1{font-size:min(14vw,76px);margin:17px 0 22px}.hero .pitch small{font-size:10px}.hero p{font-size:17px}.hero{gap:26px}.block h2{font-size:clamp(32px,6.7vw,46px)}.hero .fan{width:90%}.tech a{padding:22px}.tech h3{font-size:23px}}
+@media(max-width:360px){#artban .art-actions .btn{font-size:13px}#artban{padding:20px 12px}.art-bar button{width:40px;height:40px}}
+
