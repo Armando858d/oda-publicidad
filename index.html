@@ -26,7 +26,7 @@
 <link rel="preload" href="bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=15">
 <script defer src="oda.js?v=15"></script><script defer src="web.js?v=15"></script>
-<link rel="stylesheet" href="tema.css?v=15"><link rel="stylesheet" href="interfaz.css?v=15"></head>
+<link rel="stylesheet" href="tema.css?v=15"><link rel="stylesheet" href="interfaz.css?v=15"><style>main{overflow-x:clip}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.8Q6 2 8.6 3.5L21 10.7Q23 12 21 13.3L8.6 20.5Q6 22 6 19.2Z"/></symbol>
@@ -83,8 +83,13 @@
 .oda-packs ul li:before{content:'✓';position:absolute;left:0;font-weight:800;color:var(--op-purple)}
 .oda-packs .op-pro li:before{color:#deff6a}
 .oda-packs .op-action{display:flex;justify-content:center;align-items:center;text-align:center;font-weight:800;background:#5b35de;color:white;text-decoration:none;border-radius:30px;padding:15px 18px;min-height:52px;margin-top:auto}
-.oda-packs .op-card .op-confirm{text-align:center;margin:15px 0 0;font-size:14px;line-height:1.5;color:inherit}
-.oda-packs .op-confirm a{display:block;padding:12px 0 4px;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.oda-packs .op-card,.oda-packs .op-report,.oda-packs .op-report label{min-width:0;overflow-wrap:anywhere}
+.oda-packs .op-card .op-query{color:inherit;font-size:15px;font-weight:700;text-align:center;text-decoration:underline;text-underline-offset:4px;padding:15px 0}
+.oda-packs .op-card .op-report{margin:0;border:1px solid currentColor;border-radius:16px;padding:0 14px}
+.oda-packs .op-report summary,.oda-packs .op-report summary:after{font-size:16px;color:inherit;padding:10px 0}
+.oda-packs .op-report form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;font-size:14px;padding-bottom:16px;min-width:0}
+.oda-packs .op-report input,.oda-packs .op-report button{box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;background:white;color:#19152c;border:1px solid #aaa4be;border-radius:10px;padding:12px;margin-top:4px}
+.oda-packs .op-report button{background:#006749;color:white;font-weight:750;cursor:pointer;border:none}
 .oda-packs .op-action:hover{filter:brightness(1.09)}
 .oda-packs .op-pro .op-action{background:#deff6a;color:#1d1530}
 .oda-packs .op-route{font-size:13px;text-align:center;margin-top:10px}
@@ -121,8 +126,17 @@
 <li>Formato adaptado para Estados de WhatsApp</li>
 <li>1 cambio menor por pieza</li>
 </ul>
-<a class="op-action" aria-label="Suscribirme ahora al Plan Impulso en Mercado Pago" href="https://mpago.la/288XfWK" target="_blank" rel="noopener">Suscribirme ahora ↗</a>
-<p class="op-confirm"><span>Después de pagar, vuelve aquí y envíanos</span> tu nombre, negocio y número de operación.<a href="https://wa.me/524492795557?text=%C2%A1Hola%2C%20ODA!%20Ya%20pagu%C3%A9%20el%20Plan%20Impulso%20(%24580%20MXN).%0ANombre%3A%20%0ANegocio%3A%20%0AN%C3%BAmero%20de%20operaci%C3%B3n%20de%20Mercado%20Pago%3A%20">Ya pagué · Avisar por WhatsApp ↗</a></p>
+<a class="op-action" aria-label="Pagar suscripción del Plan Impulso en Mercado Pago" href="https://mpago.la/288XfWK" target="_blank" rel="noopener">Pagar suscripción ↗</a>
+<a class="op-query" href="https://wa.me/524492795557?text=Hola%2C%20ODA.%20Me%20interesa%20el%20plan%20Impulso%20%C2%B7%20%24580%20MXN.%20%C2%BFC%C3%B3mo%20funcionan%20el%20pago%20y%20la%20renovaci%C3%B3n%20mensual%3F" target="_blank" rel="noopener">Consultar pago por WhatsApp ↗</a>
+<details class="op-report"><summary>Ya pagué · Avisar a ODA</summary>
+<form data-plan="Impulso · $580 MXN">
+<strong>¡Gracias por tu compra! Te contactaremos por WhatsApp cuando verifiquemos el pago.</strong>
+<label>Tu nombre<input required autocomplete="name" maxlength="80" pattern=".*\S.*"></label>
+<label>Negocio<input required autocomplete="organization" maxlength="100" pattern=".*\S.*"></label>
+<label>Número de operación de Mercado Pago<input required autocomplete="off" maxlength="50" pattern=".*\S.*"></label>
+<button type="submit">Abrir WhatsApp ↗</button>
+<span>Revisa el mensaje y pulsa Enviar. No compartas datos de tu tarjeta.</span>
+</form></details>
 </div>
 <div class="op-card op-pro">
 <div class="op-badge">Más Popular</div>
@@ -136,8 +150,17 @@
 <li>Formato para Estados de WhatsApp + 1 diseño de promoción o menú</li>
 <li>Hasta 2 cambios menores por pieza</li>
 </ul>
-<a class="op-action" aria-label="Suscribirme ahora al Plan Presencia Pro en Mercado Pago" href="https://mpago.la/1hSwwBY" target="_blank" rel="noopener">Suscribirme ahora ↗</a>
-<p class="op-confirm"><span>Después de pagar, vuelve aquí y envíanos</span> tu nombre, negocio y número de operación.<a href="https://wa.me/524492795557?text=%C2%A1Hola%2C%20ODA!%20Ya%20pagu%C3%A9%20el%20Plan%20Presencia%20Pro%20(%24900%20MXN).%0ANombre%3A%20%0ANegocio%3A%20%0AN%C3%BAmero%20de%20operaci%C3%B3n%20de%20Mercado%20Pago%3A%20">Ya pagué · Avisar por WhatsApp ↗</a></p>
+<a class="op-action" aria-label="Pagar suscripción del Plan Presencia Pro en Mercado Pago" href="https://mpago.la/1hSwwBY" target="_blank" rel="noopener">Pagar suscripción ↗</a>
+<a class="op-query" href="https://wa.me/524492795557?text=Hola%2C%20ODA.%20Me%20interesa%20el%20plan%20Presencia%20Pro%20%C2%B7%20%24900%20MXN.%20%C2%BFC%C3%B3mo%20funcionan%20el%20pago%20y%20la%20renovaci%C3%B3n%20mensual%3F" target="_blank" rel="noopener">Consultar pago por WhatsApp ↗</a>
+<details class="op-report"><summary>Ya pagué · Avisar a ODA</summary>
+<form data-plan="Presencia Pro · $900 MXN">
+<strong>¡Gracias por tu compra! Te contactaremos por WhatsApp cuando verifiquemos el pago.</strong>
+<label>Tu nombre<input required autocomplete="name" maxlength="80" pattern=".*\S.*"></label>
+<label>Negocio<input required autocomplete="organization" maxlength="100" pattern=".*\S.*"></label>
+<label>Número de operación de Mercado Pago<input required autocomplete="off" maxlength="50" pattern=".*\S.*"></label>
+<button type="submit">Abrir WhatsApp ↗</button>
+<span>Revisa el mensaje y pulsa Enviar. No compartas datos de tu tarjeta.</span>
+</form></details>
 </div>
 </div>
 <div class="op-steps"><h3>¿Cómo funciona?</h3>
@@ -147,14 +170,18 @@
 <li>Recibes tu contenido listo para publicar en bloques quincenales.</li>
 </ol></div>
 <script>
-document.querySelectorAll('.op-card .op-action').forEach(function(button){
- button.addEventListener('click',function(){
-  button.nextElementSibling.querySelector('span').textContent='¿Ya pagaste? ¡Gracias por tu compra! Te contactaremos por WhatsApp cuando confirmemos tu pago. Envíanos'
+document.querySelectorAll('.op-report form').forEach(form=>{
+ form.closest('.op-card').querySelector('.op-action').addEventListener('click',()=>{form.parentElement.open=true})
+ form.addEventListener('submit',event=>{
+  event.preventDefault()
+  const [name,business,operation]=Array.from(form.querySelectorAll('input'),field=>field.value.trim())
+  const message=['Hola, ODA. Solicito verificar mi pago de suscripción.', 'Plan: '+form.dataset.plan,'Nombre: '+name,'Negocio: '+business,'Operación de Mercado Pago: '+operation].join('\n')
+  window.open('https://wa.me/524492795557?text='+encodeURIComponent(message),'_blank','noopener')
  })
 })
 </script>
 <h3>Reglas y preguntas frecuentes</h3>
-<details><summary>Ya pagué, ¿qué sigue?</summary><p>¡Gracias por tu compra! Usa el botón «Ya pagué» de tu plan y completa el mensaje de WhatsApp. Cuando confirmemos el pago, te contactaremos por ese mismo chat para preparar tu primera entrega.</p></details>
+<details><summary>Ya pagué, ¿qué sigue?</summary><p>¡Gracias por tu compra! Abre «Ya pagué» en tu plan, completa tus datos y envía el mensaje por WhatsApp. Cuando confirmemos el pago, te contactaremos por ese mismo chat para preparar tu primera entrega.</p></details>
 <details><summary>¿Incluye factura?</summary><p>Sí, todos los paquetes incluyen IVA y se emite CFDI al confirmar el pago (Régimen 612 - Personas Físicas con Actividades Empresariales y Profesionales).</p></details>
 <details><summary>¿Cómo es el cobro?</summary><p>Pago mensual por adelantado mediante cargo recurrente automático en Mercado Pago. Se notifica fecha de corte. En caso de cancelación, avisar antes de la siguiente fecha de cobro.</p></details>
 <details><summary>¿Qué NO incluye el servicio?</summary><p>No incluye administración de cuentas ni contraseñas, respuesta a mensajes de clientes ni presupuesto para pauta pagada (Facebook/Meta Ads).</p></details>
