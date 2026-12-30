@@ -55,7 +55,7 @@
 
 </div>
 </section>
-<!-- ODA: pega este bloque completo. Solo sustituye los dos valores vacíos de data-mercado-pago. No uses claves privadas. -->
+
 <style>
 .oda-packs{--op-ink:#1b172f;--op-sub:#504c65;--op-purple:#5733ce;--op-border:#d9d5e8;--op-surface:#fff;--op-muted:#f5f3fd;color:var(--op-ink);font:500 16px/1.55 Man,system-ui,sans-serif;width:min(91%,1080px);margin:auto;padding:clamp(42px,6vw,84px) 0;scroll-margin-top:12px}
 [data-theme=dark] .oda-packs{--op-ink:#faf8ff;--op-sub:#dbd6ea;--op-purple:#bdaaff;--op-border:#494162;--op-surface:#211f31;--op-muted:#2a253e}
@@ -83,6 +83,8 @@
 .oda-packs ul li:before{content:'✓';position:absolute;left:0;font-weight:800;color:var(--op-purple)}
 .oda-packs .op-pro li:before{color:#deff6a}
 .oda-packs .op-action{display:flex;justify-content:center;align-items:center;text-align:center;font-weight:800;background:#5b35de;color:white;text-decoration:none;border-radius:30px;padding:15px 18px;min-height:52px;margin-top:auto}
+.oda-packs .op-card .op-confirm{text-align:center;margin:15px 0 0;font-size:14px;line-height:1.5;color:inherit}
+.oda-packs .op-confirm a{display:block;padding:12px 0 4px;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .oda-packs .op-action:hover{filter:brightness(1.09)}
 .oda-packs .op-pro .op-action{background:#deff6a;color:#1d1530}
 .oda-packs .op-route{font-size:13px;text-align:center;margin-top:10px}
@@ -119,9 +121,8 @@
 <li>Formato adaptado para Estados de WhatsApp</li>
 <li>1 cambio menor por pieza</li>
 </ul>
-<!-- IMPULSO: pega el enlace de suscripción entre las comillas vacías -->
-<a class="op-action" data-mercado-pago="" aria-label="Suscribirme ahora al Plan Impulso" href="https://wa.me/524492795557?text=Hola%20ODA%2C%20quiero%20el%20enlace%20de%20suscripci%C3%B3n%20de%20Mercado%20Pago%20para%20el%20Plan%20Impulso%20de%20%24580%20MXN%20al%20mes.">Suscribirme ahora</a>
-<p class="op-route">Solicita el enlace de Mercado Pago por WhatsApp.</p>
+<a class="op-action" aria-label="Suscribirme ahora al Plan Impulso en Mercado Pago" href="https://mpago.la/288XfWK" target="_blank" rel="noopener">Suscribirme ahora ↗</a>
+<p class="op-confirm"><span>Después de pagar, vuelve aquí y envíanos</span> tu nombre, negocio y número de operación.<a href="https://wa.me/524492795557?text=%C2%A1Hola%2C%20ODA!%20Ya%20pagu%C3%A9%20el%20Plan%20Impulso%20(%24580%20MXN).%0ANombre%3A%20%0ANegocio%3A%20%0AN%C3%BAmero%20de%20operaci%C3%B3n%20de%20Mercado%20Pago%3A%20">Ya pagué · Avisar por WhatsApp ↗</a></p>
 </div>
 <div class="op-card op-pro">
 <div class="op-badge">Más Popular</div>
@@ -135,36 +136,31 @@
 <li>Formato para Estados de WhatsApp + 1 diseño de promoción o menú</li>
 <li>Hasta 2 cambios menores por pieza</li>
 </ul>
-<!-- PRESENCIA PRO: pega el enlace de suscripción entre las comillas vacías -->
-<a class="op-action" data-mercado-pago="" aria-label="Suscribirme ahora al Plan Presencia Pro" href="https://wa.me/524492795557?text=Hola%20ODA%2C%20quiero%20el%20enlace%20de%20suscripci%C3%B3n%20de%20Mercado%20Pago%20para%20el%20Plan%20Presencia%20Pro%20de%20%24900%20MXN%20al%20mes.">Suscribirme ahora</a>
-<p class="op-route">Solicita el enlace de Mercado Pago por WhatsApp.</p>
+<a class="op-action" aria-label="Suscribirme ahora al Plan Presencia Pro en Mercado Pago" href="https://mpago.la/1hSwwBY" target="_blank" rel="noopener">Suscribirme ahora ↗</a>
+<p class="op-confirm"><span>Después de pagar, vuelve aquí y envíanos</span> tu nombre, negocio y número de operación.<a href="https://wa.me/524492795557?text=%C2%A1Hola%2C%20ODA!%20Ya%20pagu%C3%A9%20el%20Plan%20Presencia%20Pro%20(%24900%20MXN).%0ANombre%3A%20%0ANegocio%3A%20%0AN%C3%BAmero%20de%20operaci%C3%B3n%20de%20Mercado%20Pago%3A%20">Ya pagué · Avisar por WhatsApp ↗</a></p>
 </div>
 </div>
 <div class="op-steps"><h3>¿Cómo funciona?</h3>
 <ol>
 <li>Eliges tu plan y activas tu suscripción mensual automática con tarjeta a través de Mercado Pago (sin necesidad de tener cuenta de Mercado Pago).</li>
-<li>Nos compartes tus promociones, logo e información de tu negocio por WhatsApp.</li>
+<li>Avísanos que ya pagaste y comparte tus promociones, logo e información de tu negocio por WhatsApp.</li>
 <li>Recibes tu contenido listo para publicar en bloques quincenales.</li>
 </ol></div>
+<script>
+document.querySelectorAll('.op-card .op-action').forEach(function(button){
+ button.addEventListener('click',function(){
+  button.nextElementSibling.querySelector('span').textContent='¿Ya pagaste? ¡Gracias por tu compra! Te contactaremos por WhatsApp cuando confirmemos tu pago. Envíanos'
+ })
+})
+</script>
 <h3>Reglas y preguntas frecuentes</h3>
+<details><summary>Ya pagué, ¿qué sigue?</summary><p>¡Gracias por tu compra! Usa el botón «Ya pagué» de tu plan y completa el mensaje de WhatsApp. Cuando confirmemos el pago, te contactaremos por ese mismo chat para preparar tu primera entrega.</p></details>
 <details><summary>¿Incluye factura?</summary><p>Sí, todos los paquetes incluyen IVA y se emite CFDI al confirmar el pago (Régimen 612 - Personas Físicas con Actividades Empresariales y Profesionales).</p></details>
 <details><summary>¿Cómo es el cobro?</summary><p>Pago mensual por adelantado mediante cargo recurrente automático en Mercado Pago. Se notifica fecha de corte. En caso de cancelación, avisar antes de la siguiente fecha de cobro.</p></details>
 <details><summary>¿Qué NO incluye el servicio?</summary><p>No incluye administración de cuentas ni contraseñas, respuesta a mensajes de clientes ni presupuesto para pauta pagada (Facebook/Meta Ads).</p></details>
 <a class="op-action op-end" href="https://wa.me/524492795557?text=Hola%20ODA%2C%20tengo%20una%20duda%20antes%20de%20suscribirme.">Resolver dudas por WhatsApp ↗</a>
 </section>
-<script>
-document.querySelectorAll('.oda-packs [data-mercado-pago]').forEach(link=>{
- const value=link.dataset.mercadoPago.trim()
- if(!value)return
- try{
-  const url=new URL(value)
-  if(url.protocol==='https:' && /(^|\.)(mercadopago\.com(\.mx)?|mpago\.la)$/.test(url.hostname)){
-   link.href=url.href
-   link.nextElementSibling.textContent='Suscripción mensual en Mercado Pago.'
-  }
- }catch{}
-})
-</script>
+
 
 <section id="videos" class="wrap block">
 <div class="row"><h2>Reels</h2><div class="controls"><button aria-label="Videos anteriores"><svg><use href="#arrow"/></svg></button><button aria-label="Siguientes videos"><svg><use href="#arrow"/></svg></button></div></div>
