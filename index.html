@@ -32,7 +32,7 @@
   .oda-packs .op-action:hover,.hero .btn:hover,.controls button:hover{translate:0 -3px}
   .oda-packs .op-action:active,.hero .btn:active,.controls button:active{translate:0 0}
 }
-</style></head>
+</style><link rel="stylesheet" href="portada.css"><script defer src="portada.js"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.8Q6 2 8.6 3.5L21 10.7Q23 12 21 13.3L8.6 20.5Q6 22 6 19.2Z"/></symbol>
@@ -50,16 +50,18 @@
 <main>
 <section class="hero wrap">
 <div class="pitch"><small><svg><use href="#star"/></svg>ODA Publicidad · Aguascalientes</small>
-<h1>Publicidad<br>para <em>tu<br>negocio.</em></h1>
+<h1>Publicidad<br>para <em>tu<br><span>negocio.</span></em></h1>
 <p>Contenido listo para publicar desde <strong>$580 MXN al mes, IVA incluido.</strong></p>
 <div class="actions"><a class="btn" href="#plan">Ver planes <svg><use href="#arrow"/></svg></a>
 <a class="watch" href="#videos"><svg><use href="#play"/></svg>Ver videos</a></div></div>
-<div class="fan" aria-label="Campañas destacadas">
-<button data-show="marea" aria-label="Ver campaña Marea"><img src="marea-0.jpg" alt="Gota de sérum frente al mar"></button>
-<button data-show="fuego" aria-label="Ver campaña Doble Fuego"><img src="fuego-2.jpg" alt="Hamburguesa con papas"></button>
-<button data-show="asfalto" aria-label="Ver campaña Asfalto"><img src="asfalto.jpg" alt="Cartel de moda urbana Asfalto"></button>
-
-</div>
+<div class="showcase" role="region" aria-label="Campañas destacadas" aria-roledescription="carrusel">
+<div class="deck"><button data-show="asfalto" aria-label="Ver campaña Asfalto"><img src="asfalto.jpg" alt="Asfalto"></button>
+<button data-show="marea" aria-label="Ver campaña Marea"><img src="marea.jpg" alt="Marea"></button>
+<button data-show="brio" aria-label="Ver campaña Brío"><img src="brio.webp" alt="Brío"></button>
+<button data-show="corte" aria-label="Ver campaña Corte Fino"><img src="corte.jpg" alt="Corte Fino"></button>
+<button data-show="ruta" aria-label="Ver campaña Ruta Azul"><img src="ruta.jpg" alt="Ruta Azul"></button>
+<button data-show="fuego" aria-label="Ver campaña Doble Fuego"><img src="fuego.jpg" alt="Doble Fuego"></button></div>
+<div class="show-nav"><button aria-label="Campaña anterior">←</button><span>Asfalto</span><button aria-label="Siguiente campaña">→</button><button aria-label="Pausar carrusel">Ⅱ</button></div></div>
 </section>
 
 <style>
